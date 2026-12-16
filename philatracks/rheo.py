@@ -269,7 +269,7 @@ def measure_rheology(params, delta, ampl_px, mpp, fpc, freq, drivecurrent):
     G = G_apparent - G_system
     visc = G.imag / (params['freq'] * 2 * np.pi)
     bulkvisc = params.get('visc', 1e-3)
-    Bo = (abs(G) / params['freq'] * 2 * np.pi) / (params['a'] * bulkvisc)
+    Bo = (abs(G) / (params['freq'] * 2 * np.pi)) / (params['a'] * bulkvisc)
     r = dict(delta=delta, ampl_px=ampl_px, ampl_m=ampl_m, ampl_strain=ampl_strain,
             ampl_stress=ampl_stress,
             G_apparent=repr(G_apparent), G_system=repr(G_system), 
